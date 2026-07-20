@@ -1,0 +1,35 @@
+# Go
+backend/*.exe
+backend/*.exe~
+backend/*.dll
+backend/*.so
+backend/*.dylib
+backend/*.test
+backend/*.out
+backend/vendor/
+backend/bin/
+
+# Go workspace
+go.work
+go.work.sum
+
+# Env / secrets
+.env
+*.env.local
+backend/config.local.yaml
+
+# Node (frontend, pokud bude použit)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+
+# Docker
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
