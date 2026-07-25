@@ -1,0 +1,14 @@
+{
+    "server1": {
+        "ID": "server1",
+        "Config": {
+            "Name": "My Minecraft Server",
+            "Loader": "Vanilla",
+            "Version": "1.21.1",
+            "Port": 25565
+        },
+        "Status": "stopped",
+        "ContainerID": "test-mc",
+        "Stats": null
+    }
+}
