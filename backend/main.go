@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -123,9 +124,16 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 		Path:     "/",
 	})
 
+	w.Header().Set("HX-Redirect", "/dashboard")
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(map[string]string{"message": "Login successful"})
 
+}
+
+func writeHTMLError(w http.ResponseWriter, status int, message string) {
+	w.Header().Set("Content-Type", "text/html")
+	w.WriteHeader(status)
+	fmt.Fprintf(w, `<div id="status" class="error">%s</div>`, message)
 }
 
 func main() {
@@ -134,18 +142,24 @@ func main() {
 	if err != nil {
 		log.Fatalf("Error loading servers: %v", err)
 	}
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../frontend"))))
 	mux.HandleFunc("/api/health", healthHandler)
 	mux.HandleFunc("/api/login", loginHandler)
 	mux.Handle("GET /api/servers", authMiddleware(http.HandlerFunc(serversHandler)))
 	mux.HandleFunc("GET /api/servers/{id}/status", containerStatusHandler)
 	mux.HandleFunc("POST /api/servers/{id}/start", startContainerHandler)
 	mux.HandleFunc("POST /api/servers/{id}/stop", stopContainerHandler)
+	mux.Handle("GET /dashboard", authMiddleware(http.HandlerFunc(getDashboardHandler)))
 	//http.Handle("POST /api/servers", authMiddleware(http.HandlerFunc(saveServers))) TODO
 
 	log.Println("Starting server on :8080")
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 		log.Fatalf("Error starting server: %v", err)
 	}
+}
+
+func getDashboardHandler(w http.ResponseWriter, r *http.Request) {
+	http.ServeFile(w, r, "../frontend/dashboard.html")
 }
 
 func containerStatusHandler(w http.ResponseWriter, r *http.Request) {

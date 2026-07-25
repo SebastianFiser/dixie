@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="https://unpkg.com/htmx.org@2.0.7"></script>
+        <script src="https://unpkg.com/htmx.org@2.0.7/dist/ext/json-enc.js"></script>
+    </head>
+    <body>
+        <h1>Login</h1>
+        <form hx-post="/api/login" hx-target="#status" hx-ext="json-enc">
+            <input type="text" name="username">
+            <input type="password" name="password">
+            <button type="submit">Login</button>
+        </form>
+        <div id="status"></div>
+    </body>
+</html>
