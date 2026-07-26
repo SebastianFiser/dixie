@@ -1,9 +1,43 @@
 <!DOCTYPE html>
 <html>
-    <header>
-
-    </header>
+    <head>
+        <meta charset="UTF-8">
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="/static/css/dashboard.css">
+        <script src="https://unpkg.com/htmx.org@2.0.7"></script>
+    </head>
     <body>
-        <h1>DAshboard Placeholder</h1>
+        <aside>
+            <div>
+                <h1>Side panel</h1>
+                <nav>
+                    <ul>
+                        <li><a href="#">Maps</a></li>
+                        <li><a href="#">Console</a></li>
+                        <li><a href="#">Players</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li><a href="#">Statistics</a></li>
+                        <li><a href="#">Storage</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <main>
+            <div hx-get="/dashboard/status/{{.ID}}" hx-trigger="load, every 5s" hx-swap="outerHTML">
+
+            </div>
+            <div class="player-list">
+                <div class="player-row">
+                    <span class="player-name">Player 1</span>
+                    <span class="player-status">Online</span>
+                    <button>Manage</button>
+                </div>
+                <div class="player-row">
+                    <span class="player-name">Player 2</span>
+                    <span class="player-status">Offline</span>
+                    <button>Manage</button>
+                </div>
+            </div>
+        </main>
     </body>
 </html>

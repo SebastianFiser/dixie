@@ -9,6 +9,9 @@
         },
         "Status": "stopped",
         "ContainerID": "test-mc",
-        "Stats": null
+        "Stats": {
+            "CPUUsage": 0.00,
+            "MemoryUsage": 0.00
+        }
     }
 }

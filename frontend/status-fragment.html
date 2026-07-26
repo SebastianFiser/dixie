@@ -1,0 +1,26 @@
+<div id="status-fragment" hx-get="/dashboard/status/{{.ID}}" hx-trigger="every 5s" hx-swap="outerHTML">
+    <h1>Status: {{.Status}}</h1>
+    <form hx-post="/api/servers/{{.ID}}/stop" hx-target="#response">
+        <button>Stop</button>
+    </form>
+    <div id="response"></div>
+    <form hx-post="/api/servers/{{.ID}}/start" hx-target="#response">
+        <button>Start</button>
+    </form>
+    <div>
+        <h3>Usage:</h3>
+        <div class="usage-bar-list">
+            <div class="usage-bar">
+                <span class="usage-label">CPU:</span>
+                <div class="usage-fill" style="width: {{.Stats.CPUUsage}}%;"></div>
+            </div>
+            <div class="usage-bar">
+                <span class="usage-label">RAM:</span>
+                <div class="usage-fill" style="width: {{.Stats.MemoryUsage}}%;"></div>
+            </div>
+        </div>
+        <div>
+            <p>Connected players: 2</p>
+        </div>
+    </div>
+</div>
